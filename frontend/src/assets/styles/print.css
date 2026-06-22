@@ -1,0 +1,27 @@
+@media print {
+    /* Masquer tous les composants d'interface superflus */
+    .no-print, 
+    .preview-actions-bar, 
+    .navbar-container, 
+    .sidebar-container,
+    button {
+      display: none !important;
+    }
+  
+    /* Ajuster le conteneur principal pour occuper toute la page */
+    body, .main-content-layout, .preview-page-container {
+      background: transparent !important;
+      color: #000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+    }
+  
+    .printable-paper-sheet {
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+      min-height: auto !important;
+    }
+  }

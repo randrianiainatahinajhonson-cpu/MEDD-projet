@@ -1,0 +1,283 @@
+2026-06-14T17:23:06.874Z [INFO]: ✅ Database connection established successfully
+2026-06-14T17:23:06.879Z [INFO]: ✅ Database synchronized
+2026-06-14T17:23:06.883Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-15T17:03:24.166Z [INFO]: ✅ Database connection established successfully
+2026-06-15T17:03:24.171Z [INFO]: ✅ Database synchronized
+2026-06-15T17:03:24.178Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T07:50:16.665Z [INFO]: ✅ Database connection established successfully
+2026-06-16T07:50:16.676Z [INFO]: ✅ Database synchronized
+2026-06-16T07:50:16.688Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T08:37:11.915Z [INFO]: ✅ Database connection established successfully
+2026-06-16T08:37:11.920Z [INFO]: ✅ Database synchronized
+2026-06-16T08:37:11.927Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T08:45:49.144Z [INFO]: ✅ Database connection established successfully
+2026-06-16T08:45:49.151Z [INFO]: ✅ Database synchronized
+2026-06-16T08:45:49.157Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T10:51:35.962Z [INFO]: ✅ Database connection established successfully
+2026-06-16T10:51:35.967Z [INFO]: ✅ Database synchronized
+2026-06-16T10:51:35.978Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T12:20:34.570Z [INFO]: ✅ Database connection established successfully
+2026-06-16T12:20:34.780Z [INFO]: ✅ Database synchronized
+2026-06-16T12:20:34.785Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T12:21:28.232Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T12:21:29.494Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T12:21:45.712Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T12:21:54.772Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T12:28:01.768Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T12:32:42.529Z [INFO]: ✅ Database connection established successfully
+2026-06-16T12:32:42.574Z [INFO]: ✅ Database synchronized
+2026-06-16T12:32:42.583Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T12:36:46.177Z [ERROR]: Register error: Unknown column 'deleted_at' in 'field list'
+2026-06-16T12:38:05.848Z [INFO]: ✅ Database connection established successfully
+2026-06-16T12:38:05.877Z [INFO]: ✅ Database synchronized
+2026-06-16T12:38:05.882Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T12:38:11.772Z [ERROR]: Register error: Unknown column 'deleted_at' in 'field list'
+2026-06-16T12:38:24.933Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T12:40:35.873Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T14:50:17.138Z [INFO]: ✅ Database connection established successfully
+2026-06-16T14:50:17.181Z [INFO]: ✅ Database synchronized
+2026-06-16T14:50:17.197Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T14:50:46.831Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T14:51:00.138Z [ERROR]: Login error: Unknown column 'User.deleted_at' in 'field list'
+2026-06-16T15:39:52.294Z [ERROR]: Login error: Unknown column 'login_attempts' in 'field list'
+2026-06-16T15:41:15.069Z [ERROR]: Login error: Unknown column 'login_attempts' in 'field list'
+2026-06-16T15:43:16.473Z [ERROR]: Login error: Unknown column 'login_attempts' in 'field list'
+2026-06-16T15:43:50.846Z [ERROR]: Login error: Unknown column 'login_attempts' in 'field list'
+2026-06-16T15:44:22.022Z [ERROR]: Login error: Unknown column 'login_attempts' in 'field list'
+2026-06-16T15:45:15.386Z [INFO]: ✅ Database connection established successfully
+2026-06-16T15:45:15.416Z [INFO]: ✅ Database synchronized
+2026-06-16T15:45:15.424Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-16T15:45:39.943Z [ERROR]: Login error: Unknown column 'login_attempts' in 'field list'
+2026-06-16T15:46:40.902Z [ERROR]: Login error: Unknown column 'login_attempts' in 'field list'
+2026-06-16T16:59:03.490Z [INFO]: ✅ Database connection established successfully
+2026-06-16T16:59:03.671Z [INFO]: ✅ Database synchronized
+2026-06-16T16:59:03.694Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T10:13:46.586Z [INFO]: ✅ Database connection established successfully
+2026-06-17T10:13:46.742Z [INFO]: ✅ Database synchronized
+2026-06-17T10:13:46.747Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T10:14:19.297Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:14:19.360Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:15:31.027Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:15:31.127Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:15:51.573Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:15:51.749Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:16:06.287Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:16:06.840Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:17:06.011Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:19:46.587Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:19:46.815Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:20:46.982Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:20:47.593Z [ERROR]: Dashboard stats error: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T10:21:46.971Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:22:46.952Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:23:46.972Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:25:31.982Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:25:32.072Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:25:35.560Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:25:35.824Z [ERROR]: Dashboard stats error: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T10:26:09.226Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:26:09.715Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:27:09.468Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:28:09.438Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:29:09.460Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:30:09.475Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:31:09.450Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:31:52.751Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:31:52.790Z [ERROR]: Dashboard stats error: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T10:32:04.779Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:32:05.087Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:33:04.443Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:34:04.458Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:35:04.481Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:36:04.463Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:37:04.479Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:38:04.466Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T10:59:17.871Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:03:45.020Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:03:45.036Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:04:13.776Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:04:13.858Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:04:21.954Z [ERROR]: Dashboard stats error: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:04:21.975Z [ERROR]: Dashboard stats error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:13:32.479Z [INFO]: ✅ Database connection established successfully
+2026-06-17T11:13:32.508Z [INFO]: ✅ Database synchronized
+2026-06-17T11:13:32.514Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T11:13:40.696Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:13:40.700Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:13:40.720Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:13:40.737Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:13:40.744Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:13:40.778Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:13:40.779Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:13:40.781Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:13:40.783Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:13:40.785Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:19:13.537Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:19:13.543Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:19:13.545Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:19:13.561Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:19:13.567Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:19:13.583Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:19:13.586Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:19:13.587Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:19:13.596Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:19:13.598Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:20:14.452Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:20:14.454Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:20:14.457Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:20:14.458Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:20:14.460Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:21:37.948Z [INFO]: ✅ Database connection established successfully
+2026-06-17T11:21:37.976Z [INFO]: ✅ Database synchronized
+2026-06-17T11:21:37.981Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T11:22:33.973Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:22:33.975Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:22:33.978Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:22:33.984Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:22:33.987Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:22:34.010Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:22:34.011Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:22:34.012Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:22:34.013Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:22:34.015Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:23:15.361Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:23:15.372Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:23:15.373Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:23:15.379Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:23:15.394Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:23:15.444Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:23:15.446Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:23:15.455Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:23:15.457Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:23:15.459Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:55:23.094Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:55:23.096Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:55:23.099Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:55:23.113Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:55:23.115Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T11:55:23.129Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:55:23.130Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T11:55:23.131Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T11:55:23.144Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T11:55:23.146Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T12:16:15.594Z [INFO]: ✅ Database connection established successfully
+2026-06-17T12:16:15.622Z [INFO]: ✅ Database synchronized
+2026-06-17T12:16:15.630Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T12:16:29.600Z [ERROR]: Get me error: Employee is not associated to User!
+2026-06-17T12:16:29.614Z [ERROR]: Get me error: Employee is not associated to User!
+2026-06-17T12:16:34.462Z [ERROR]: Login error: Employee is not associated to User!
+2026-06-17T12:16:49.632Z [ERROR]: Login error: Employee is not associated to User!
+2026-06-17T12:17:52.577Z [ERROR]: Login error: Employee is not associated to User!
+2026-06-17T12:26:15.972Z [INFO]: ✅ Database connection established successfully
+2026-06-17T12:26:16.001Z [INFO]: ✅ Database synchronized
+2026-06-17T12:26:16.008Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T12:26:40.463Z [ERROR]: ❌ Login error: Employee is not associated to User!
+2026-06-17T12:26:51.725Z [ERROR]: ❌ Login error: Employee is not associated to User!
+2026-06-17T12:43:24.008Z [INFO]: ✅ Database connection established successfully
+2026-06-17T12:43:24.039Z [INFO]: ✅ Database synchronized
+2026-06-17T12:43:24.047Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T12:43:35.109Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T12:43:35.113Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T12:43:35.126Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T12:43:35.128Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T12:43:35.135Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T12:43:35.178Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T12:43:35.184Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T12:43:35.189Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T12:43:35.194Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T12:43:35.203Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T12:44:04.926Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T12:44:04.967Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:03:00.380Z [INFO]: ✅ Database connection established successfully
+2026-06-17T13:03:00.408Z [INFO]: ✅ Database synchronized
+2026-06-17T13:03:00.413Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T13:03:12.972Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:03:12.975Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:03:12.985Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T13:03:12.989Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T13:03:13.022Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T13:03:13.063Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T13:03:13.068Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T13:03:13.080Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:03:13.086Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:03:13.088Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T13:03:15.395Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T13:03:15.434Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T13:05:28.460Z [INFO]: ✅ Database connection established successfully
+2026-06-17T13:05:28.496Z [INFO]: ✅ Database synchronized
+2026-06-17T13:05:28.501Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T13:05:44.027Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:05:44.030Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T13:05:44.036Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T13:05:44.049Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:05:44.077Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T13:05:44.144Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.type' in 'field list'
+2026-06-17T13:05:44.162Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'field list'
+2026-06-17T13:05:44.171Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:05:44.174Z [WARN]: ⚠️ Requête échouée: Unknown column 'LeaveRequest.deleted_at' in 'where clause'
+2026-06-17T13:05:44.175Z [WARN]: ⚠️ Requête échouée: Unknown column 'Certificate.deleted_at' in 'where clause'
+2026-06-17T13:05:47.953Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.requested_by' in 'on clause'
+2026-06-17T13:05:47.977Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.requested_by' in 'on clause'
+2026-06-17T13:09:50.774Z [INFO]: ✅ Database connection established successfully
+2026-06-17T13:09:50.802Z [INFO]: ✅ Database synchronized
+2026-06-17T13:09:50.808Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T13:09:58.041Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.requested_by' in 'on clause'
+2026-06-17T13:09:58.188Z [ERROR]: ❌ Get leave requests error: Unknown column 'LeaveRequest.requested_by' in 'on clause'
+2026-06-17T13:35:57.168Z [INFO]: ✅ Database connection established successfully
+2026-06-17T13:35:58.358Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-137c_1d7`, CONSTRAINT `leave_requests_requested_by_foreign_idx` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-17T13:38:21.518Z [INFO]: ✅ Database connection established successfully
+2026-06-17T13:38:21.858Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-137c_1da`, CONSTRAINT `leave_requests_requested_by_foreign_idx` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-17T13:39:49.479Z [INFO]: ✅ Database connection established successfully
+2026-06-17T13:39:49.832Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-137c_1dd`, CONSTRAINT `leave_requests_requested_by_foreign_idx` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-17T13:41:14.349Z [INFO]: ✅ Database connection established successfully
+2026-06-17T13:41:14.694Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-137c_1e0`, CONSTRAINT `leave_requests_requested_by_foreign_idx` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-17T16:42:16.672Z [INFO]: ✅ Database connection established successfully
+2026-06-17T16:42:17.040Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-137c_1e3`, CONSTRAINT `leave_requests_requested_by_foreign_idx` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-17T16:49:50.084Z [INFO]: ✅ Database connection established successfully
+2026-06-17T16:49:52.005Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T17:59:29.012Z [INFO]: ✅ Database connection established successfully
+2026-06-17T17:59:31.893Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-17T18:00:08.168Z [INFO]: 📄 Document généré: 1 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-17T18:13:46.101Z [INFO]: 📄 Document généré: 2 - VALIDATION_CONGE pour Lucien RAKOTOMALALA
+2026-06-17T18:14:14.432Z [INFO]: 📄 Document généré: 3 - VALIDATION_CONGE pour Lucien RAKOTOMALALA
+2026-06-18T16:41:32.783Z [INFO]: ✅ Database connection established successfully
+2026-06-18T16:41:34.014Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-18T16:43:32.108Z [INFO]: 📄 Document généré: 4 - VALIDATION_CONGE pour Lucien RAKOTOMALALA
+2026-06-18T16:43:36.820Z [INFO]: 📄 Document généré: 5 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T16:56:18.921Z [INFO]: 📄 Document généré: 6 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T16:56:39.477Z [INFO]: 📄 Document généré: 7 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T17:05:39.219Z [INFO]: 📄 Document généré: 8 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T17:05:41.902Z [INFO]: 📄 Document généré: 9 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T17:11:22.613Z [INFO]: 📄 Document généré: 10 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T17:17:14.685Z [INFO]: 📄 Document généré: 11 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T18:13:49.619Z [INFO]: ✅ Database connection established successfully
+2026-06-18T18:13:50.124Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-137c_28f`, CONSTRAINT `#sql-137c_28f_ibfk_10` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-18T18:14:41.083Z [INFO]: ✅ Database connection established successfully
+2026-06-18T18:14:42.085Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-18T18:16:49.411Z [INFO]: 📄 Document généré: 12 - VALIDATION_CONGE pour Sophie ANDRIANA
+2026-06-18T18:41:27.225Z [INFO]: ✅ Database connection established successfully
+2026-06-18T18:41:28.406Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-18T19:12:46.870Z [INFO]: ✅ Database connection established successfully
+2026-06-18T19:12:48.362Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-18T20:15:44.756Z [INFO]: 📄 Document généré: 13 - CERTIFICAT_ADMINISTRATIF pour Jean RAKOTO
+2026-06-18T20:17:56.273Z [INFO]: 📄 Document généré: 14 - ATTESTATION_NON_INTERRUPTION pour Jean RAKOTO
+2026-06-18T20:18:35.124Z [INFO]: 📄 Document généré: 15 - ATTESTATION_PRISE_SERVICE pour Jean RAKOTO
+2026-06-20T15:08:46.892Z [INFO]: ✅ Database connection established successfully
+2026-06-20T15:08:48.158Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-1108_a`, CONSTRAINT `#sql-1108_a_ibfk_14` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-20T15:24:31.639Z [INFO]: ✅ Database connection established successfully
+2026-06-20T15:24:32.464Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-1108_d`, CONSTRAINT `#sql-1108_d_ibfk_2` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-20T15:37:01.422Z [INFO]: ✅ Database connection established successfully
+2026-06-20T15:37:02.293Z [ERROR]: ❌ Failed to start server: Failed to add the foreign key constraint on table 'leave_requests'. Incorrect options in FOREIGN KEY constraint '(null)'
+2026-06-20T15:38:56.027Z [INFO]: ✅ Database connection established successfully
+2026-06-20T15:38:58.350Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-20T16:51:32.758Z [INFO]: ✅ Database connection established successfully
+2026-06-20T16:51:33.812Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-20T17:13:27.095Z [INFO]: 📄 Document généré: 16 - CERTIFICAT_ADMINISTRATIF pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-20T17:30:01.512Z [INFO]: 📄 Document généré: 17 - ATTESTATION_NON_INTERRUPTION pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-20T17:38:18.150Z [INFO]: 📄 Document généré: 18 - ATTESTATION_NON_INTERRUPTION pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-20T17:41:22.130Z [INFO]: ✅ Database connection established successfully
+2026-06-20T17:41:23.538Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-20T17:41:49.012Z [INFO]: 📄 Document généré: 19 - CERTIFICAT_ADMINISTRATIF pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-20T17:42:25.152Z [INFO]: 📄 Document généré: 20 - ATTESTATION_NON_INTERRUPTION pour ANDRIANANTENAINARIVONY TSIRINIAINA SEBASTIEN EVA
+2026-06-22T12:33:34.540Z [INFO]: ✅ Database connection established successfully
+2026-06-22T12:33:37.290Z [INFO]: 🚀 Server running on http://localhost:5000
