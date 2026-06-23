@@ -1,0 +1,279 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   documents.css  —  Styles A4 unifiés pour les documents officiels MEDD/SFGC
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Configuration de page pour l'impression ──────────────────────────── */
+@page {
+    size: A4;
+    margin: 0;
+  }
+  
+  /* ─── Conteneur A4 (identique écran et impression) ─────────────────────── */
+  .a4-document {
+    width: 210mm;
+    min-height: 297mm;
+    /* marges : haut 18mm | droite 20mm | bas 22mm | gauche 25mm */
+    padding: 18mm 20mm 22mm 25mm;
+    margin: 0 auto;
+    background: #ffffff;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    color: #000000;
+    box-sizing: border-box;
+    position: relative;
+  }
+  
+  /* ─── Aperçu écran ─────────────────────────────────────────────────────── */
+  @media screen {
+    .a4-document {
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.20);
+      margin: 24px auto;
+    }
+  }
+  
+  /* ─── Impression ───────────────────────────────────────────────────────── */
+  @media print {
+    *,
+    *::before,
+    *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  
+    body,
+    html {
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+  
+    .a4-document {
+      box-shadow: none;
+      margin: 0;
+      page-break-after: always;
+    }
+  
+    .no-print {
+      display: none !important;
+    }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════════════════
+     EN-TÊTE OFFICIEL
+     ═══════════════════════════════════════════════════════════════════════════ */
+  
+  .doc-header {
+    width: 100%;
+    margin-bottom: 5mm;
+  }
+  
+  /* Ligne logos + texte central */
+  .doc-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+  }
+  
+  /* Logos */
+  .doc-header-logo-left,
+  .doc-header-logo-right {
+    flex: 0 0 auto;
+  }
+  
+  .doc-header-logo-left img,
+  .doc-header-logo-right img {
+    height: 76px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+  
+  /* Texte central */
+  .doc-header-center {
+    flex: 1;
+    text-align: center;
+    padding: 0 3mm;
+  }
+  
+  .republic-name {
+    font-size: 10.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0 0 1.5mm 0;
+    letter-spacing: 0.5px;
+  }
+  
+  .republic-motto {
+    font-size: 10pt;
+    font-style: italic;
+    margin: 0 0 2.5mm 0;
+  }
+  
+  .header-separator {
+    border: none;
+    border-top: 1px solid #000000;
+    margin: 2mm auto;
+    width: 72%;
+  }
+  
+  .ministry-name {
+    font-size: 9.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 2mm 0 1mm 0;
+    line-height: 1.35;
+  }
+  
+  .drh-name {
+    font-size: 9.5pt;
+    font-style: italic;
+    margin: 0;
+    line-height: 1.4;
+  }
+  
+  .sfgc-name {
+    font-size: 9pt;
+    font-style: italic;
+    margin: 1mm 0 0 0;
+    line-height: 1.4;
+  }
+  
+  /* Filet inférieur de l'en-tête */
+  .header-bottom-line {
+    border: none;
+    border-top: 2px solid #000000;
+    margin: 4mm 0 0 0;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════════════════
+     RÉFÉRENCE DU DOCUMENT
+     ═══════════════════════════════════════════════════════════════════════════ */
+  
+  .doc-reference {
+    font-size: 11pt;
+    font-style: italic;
+    text-align: left;
+    margin: 4mm 0 1mm 0;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════════════════
+     TITRE DU DOCUMENT
+     ═══════════════════════════════════════════════════════════════════════════ */
+  
+  .doc-title {
+    text-align: center;
+    margin: 7mm 0 8mm 0;
+  }
+  
+  .doc-title h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14pt;
+    font-weight: bold;
+    text-decoration: underline;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin: 0;
+    line-height: 1.4;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════════════════
+     CORPS DU DOCUMENT
+     ═══════════════════════════════════════════════════════════════════════════ */
+  
+  .doc-body {
+    font-size: 12pt;
+    line-height: 1.85;
+    text-align: justify;
+  }
+  
+  /* Paragraphes standard — sans alinéa (documents administratifs) */
+  .doc-body p {
+    margin: 0 0 4mm 0;
+    text-indent: 0;
+  }
+  
+  /* ─── Table de champs administratifs ────────────────────────────────────── */
+  /*
+     Structure HTML attendue :
+     <table className="doc-fields">
+       <tbody>
+         <tr>
+           <td className="field-label">Nom et Prénoms</td>
+           <td className="field-sep">:</td>
+           <td className="field-value"><strong>RAKOTO Jean</strong></td>
+         </tr>
+       </tbody>
+     </table>
+  */
+  
+  .doc-fields {
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 4mm 0 5mm 12mm;
+    width: calc(100% - 12mm);
+  }
+  
+  .doc-fields td {
+    padding: 1.2mm 0;
+    vertical-align: baseline;
+    line-height: 1.75;
+    font-size: 12pt;
+  }
+  
+  /* Colonne libellé : largeur fixe pour alignement parfait des ":" */
+  .doc-fields td.field-label {
+    width: 62mm;
+    white-space: nowrap;
+    font-weight: normal;
+  }
+  
+  /* Colonne séparateur */
+  .doc-fields td.field-sep {
+    width: 7mm;
+    text-align: center;
+    font-weight: normal;
+  }
+  
+  /* Colonne valeur */
+  .doc-fields td.field-value {
+    font-weight: normal; /* le <strong> interne gère le gras */
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════════════════
+     ZONE DE SIGNATURE
+     ═══════════════════════════════════════════════════════════════════════════ */
+  
+  .doc-footer {
+    margin-top: 14mm;
+    display: flex;
+    justify-content: flex-end;
+    clear: both;
+  }
+  
+  .doc-signature-block {
+    text-align: center;
+    min-width: 78mm;
+    max-width: 90mm;
+  }
+  
+  .signature-place-date {
+    font-size: 11.5pt;
+    margin: 0 0 3mm 0;
+    font-style: normal;
+  }
+  
+  .signature-title {
+    font-size: 11.5pt;
+    font-weight: bold;
+    text-decoration: underline;
+    margin: 0;
+    line-height: 1.4;
+  }
+  
+  /* Espace réservé : signature manuscrite + tampon officiel */
+  .signature-zone {
+    height: 32mm;
+    width: 100%;
+    display: block;
+  }

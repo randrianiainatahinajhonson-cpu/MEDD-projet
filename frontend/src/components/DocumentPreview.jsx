@@ -1,146 +1,123 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import documentService from '../services/documentService';
-import notificationService from '../services/notificationService';
-import LoadingSpinner from './common/LoadingSpinner';
-
-// Importation des gabarits de rendu
+// frontend/src/components/DocumentPreview.jsx
+import React, { useRef } from 'react';
 import CertificatAdministratifTemplate from './documents/CertificatAdministratifTemplate';
 import AttestationNonInterruptionTemplate from './documents/AttestationNonInterruptionTemplate';
 import AttestationPriseServiceTemplate from './documents/AttestationPriseServiceTemplate';
 import ValidationCongeTemplate from './documents/ValidationCongeTemplate';
 
-const DocumentPreview = () => {
-  const { id } = useParams(); // ID du document généré transmis par l'URL
-  const navigate = useNavigate();
-  const [documentData, setDocumentData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [downloading, setDownloading] = useState(false);
+const DocumentPreview = ({ document, employee, documentType }) => {
+  const printRef = useRef();
 
-  useEffect(() => {
-    const fetchDocument = async () => {
-      try {
-        setLoading(true);
-        const data = await documentService.getDocumentById(id);
-        setDocumentData(data);
-      } catch (error) {
-        console.error("Erreur de chargement du document :", error);
-        notificationService.error("Impossible de charger la prévisualisation du document.");
-        navigate('/documents/history');
-      } finally {
-        setLoading(false);
-      }
-    };
+  // ✅ Vérifier que les données sont présentes
+  console.log('📄 DocumentPreview - document:', document);
+  console.log('📄 DocumentPreview - employee:', employee);
+  console.log('📄 DocumentPreview - documentType:', documentType);
 
-    if (id) {
-      fetchDocument();
-    }
-  }, [id, navigate]);
+  // ✅ Si pas de document, afficher un message
+  if (!document) {
+    return (
+      <div style={{ 
+        textAlign: 'center', 
+        padding: '60px', 
+        color: '#666',
+        backgroundColor: '#f9f9f9',
+        borderRadius: '8px'
+      }}>
+        <div style={{ fontSize: '40px', marginBottom: '16px' }}>⏳</div>
+        <h3>Chargement du document...</h3>
+        <p style={{ fontSize: '14px', color: '#999' }}>
+          Veuillez patienter pendant la génération du document.
+        </p>
+      </div>
+    );
+  }
 
-  // Déclenchement de l'impression native du navigateur
-  const handlePrint = () => {
-    window.print();
-    notificationService.success("Impression lancée.");
+  // ✅ Si pas d'employé, afficher un message
+  if (!employee) {
+    return (
+      <div style={{ 
+        textAlign: 'center', 
+        padding: '60px', 
+        color: '#666',
+        backgroundColor: '#f9f9f9',
+        borderRadius: '8px'
+      }}>
+        <div style={{ fontSize: '40px', marginBottom: '16px' }}>👤</div>
+        <h3>Aucun employé sélectionné</h3>
+        <p style={{ fontSize: '14px', color: '#999' }}>
+          Veuillez sélectionner un employé pour générer un document.
+        </p>
+      </div>
+    );
+  }
+
+  // ✅ Préparer les données pour les templates
+  const templateData = {
+    employee: employee,
+    document_reference: document.reference_number || document.certificate_number || 'DOC-2026-001',
+    issue_date: document.issue_date || new Date().toISOString().split('T')[0],
+    options: document.options || {}
   };
 
-  // Téléchargement du fichier PDF via le flux binaire blob du backend
-  const handleDownloadPDF = async () => {
-    try {
-      setDownloading(true);
-      const blobData = await documentService.downloadPDF(id);
-      
-      // Création d'un lien éphémère de téléchargement dans le DOM
-      const url = window.URL.createObjectURL(new Blob([blobData], { type: 'application/pdf' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `MEDD_Document_${id}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      
-      // Nettoyage
-      link.parentNode.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      notificationService.success("Téléchargement du PDF terminé.");
-    } catch (error) {
-      console.error("Erreur lors du téléchargement :", error);
-      notificationService.error("Erreur lors de la génération et du téléchargement du PDF.");
-    } finally {
-      setDownloading(false);
-    }
-  };
-
-  if (loading) return <LoadingSpinner message="Génération de la prévisualisation..." />;
-  if (!documentData) return <div className="error-view">Aucun document trouvé.</div>;
-
-  // Sélection dynamique du gabarit selon le type enregistré en BDD
+  // ✅ Rendu du template en fonction du type
   const renderTemplate = () => {
-    switch (documentData.type) {
+    switch (documentType) {
       case 'CERTIFICAT_ADMINISTRATIF':
-        return <CertificatAdministratifTemplate data={documentData} />;
+        return <CertificatAdministratifTemplate data={templateData} />;
       case 'ATTESTATION_NON_INTERRUPTION':
-        return <AttestationNonInterruptionTemplate data={documentData} />;
+        return <AttestationNonInterruptionTemplate data={templateData} />;
       case 'ATTESTATION_PRISE_SERVICE':
-        return <AttestationPriseServiceTemplate data={documentData} />;
-      case 'VALIDATION_CONGE':
-        return <ValidationCongeTemplate data={documentData} />;
+        return <AttestationPriseServiceTemplate data={templateData} />;
+      case 'CERTIFICAT_CONGE':
+        return <ValidationCongeTemplate data={templateData} />;
       default:
-        return <div className="alert alert-warning">Type de document inconnu ou non supporté.</div>;
+        return <CertificatAdministratifTemplate data={templateData} />;
     }
   };
 
   return (
-    <div className="preview-page-container">
-      {/* Barre d'actions supérieure cachée lors de l'impression via CSS @media print */}
-      <div className="preview-actions-bar no-print" style={{
+    <div style={{ backgroundColor: 'white', borderRadius: '8px', boxShadow: '0 2px 12px rgba(0,0,0,0.1)' }}>
+      
+      {/* Barre d'actions */}
+      <div style={{
+        padding: '16px 24px',
+        borderBottom: '1px solid #e5e7eb',
         display: 'flex',
         justifyContent: 'space-between',
-        padding: '15px',
-        backgroundColor: 'var(--bg-card)',
-        borderRadius: '8px',
-        marginBottom: '20px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: '8px'
       }}>
-        <button 
-          onClick={() => navigate(-1)} 
-          className="btn btn-secondary"
-          style={{ padding: '8px 16px', borderRadius: '4px', cursor: 'pointer' }}
-        >
-          ← Retour à l'édition
-        </button>
-        
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <button 
-            onClick={handlePrint} 
-            className="btn btn-primary"
-            style={{ padding: '8px 16px', borderRadius: '4px', backgroundColor: '#2e7d32', color: '#fff', border: 'none', cursor: 'pointer' }}
+        <div>
+          <span style={{ fontWeight: '600', fontSize: '14px' }}>
+            📄 {document.reference_number || document.certificate_number || 'Document'}
+          </span>
+          <span style={{ marginLeft: '12px', fontSize: '12px', color: '#666' }}>
+            {employee.full_name} - IM: {employee.im}
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <button
+            onClick={() => window.print()}
+            style={{
+              padding: '8px 16px',
+              backgroundColor: '#1a3a5c',
+              color: 'white',
+              border: 'none',
+              borderRadius: '4px',
+              cursor: 'pointer'
+            }}
           >
             🖨️ Imprimer
-          </button>
-          
-          <button 
-            onClick={handleDownloadPDF} 
-            disabled={downloading}
-            className="btn btn-success"
-            style={{ padding: '8px 16px', borderRadius: '4px', backgroundColor: '#0288d1', color: '#fff', border: 'none', cursor: 'pointer' }}
-          >
-            {downloading ? 'Téléchargement...' : '📄 Télécharger le PDF'}
           </button>
         </div>
       </div>
 
-      {/* Zone du document réel qui sera imprimée */}
-      <div className="printable-paper-sheet" style={{
-        backgroundColor: '#fff',
-        color: '#000',
-        padding: '50px 60px',
-        borderRadius: '4px',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-        minHeight: '297mm', // Format A4 proportionnel
-        width: '210mm',
-        margin: '0 auto'
-      }}>
+      {/* Contenu du document */}
+      <div ref={printRef} style={{ padding: '40px', backgroundColor: 'white', minHeight: '500px' }}>
         {renderTemplate()}
       </div>
+
     </div>
   );
 };

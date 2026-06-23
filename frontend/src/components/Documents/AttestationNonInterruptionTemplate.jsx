@@ -1,49 +1,93 @@
+// src/components/documents/AttestationNonInterruptionTemplate.jsx
 import React from 'react';
+import DocumentHeader from '../common/DocumentHeader';
+import { formatDate, getGender } from '../../utils/DocumentUtils';
+import '../common/documents.css';
 
+/**
+ * Attestation de Non-Interruption de Service — MEDD / DRH
+ *
+ * Champs attendus dans data.employee :
+ *   im, full_name, corps, grade, fonction, direction,
+ *   date_entree, [gender | genre | sexe] (optionnel)
+ *
+ * Champ optionnel :
+ *   data.document_reference  →  numéro de référence
+ */
 const AttestationNonInterruptionTemplate = ({ data }) => {
-  const employee = data?.employee || {};
-  
-  const formatDate = (dateString) => {
-    if (!dateString) return '...................';
-    return new Date(dateString).toLocaleDateString('fr-FR');
-  };
+  const employee  = data?.employee || {};
+  const reference = data?.document_reference || null;
+  const civilite  = getGender(employee);   // 'Monsieur' | 'Madame' | 'M./Mme'
+  const today     = new Date();
 
   return (
-    <div className="document-template-container">
-      <div className="document-header" style={{ textAlign: 'center', marginBottom: '30px' }}>
-        <p style={{ fontWeight: 'bold', textTransform: 'uppercase', fontSize: '14px', margin: '2px 0' }}>
-          Ministère de l'Environnement et du Développement Durable
-        </p>
-        <p style={{ fontSize: '12px', margin: '2px 0', fontStyle: 'italic' }}>Direction des Ressources Humaines</p>
-        <div style={{ width: '80px', height: '2px', backgroundColor: '#000', margin: '15px auto' }}></div>
+    <div className="a4-document">
+
+      {/* ── En-tête officielle ────────────────────────────── */}
+      <DocumentHeader showSFGC={false} />
+
+      {/* ── Référence (optionnelle) ───────────────────────── */}
+      {reference && (
+        <p className="doc-reference">N° {reference}</p>
+      )}
+
+      {/* ── Titre ─────────────────────────────────────────── */}
+      <div className="doc-title">
+        <h2>Attestation de Non-Interruption de Service</h2>
       </div>
 
-      <div className="document-title" style={{ textAlign: 'center', margin: '40px 0' }}>
-        <h2 style={{ fontSize: '20px', fontWeight: 'bold', textDecoration: 'underline' }}>
-          ATTESTATION DE NON-INTERRUPTION DE SERVICE
-        </h2>
-      </div>
+      {/* ── Corps ─────────────────────────────────────────── */}
+      <div className="doc-body">
 
-      <div className="document-body" style={{ lineHeight: '1.8', fontSize: '15px', textAlign: 'justify' }}>
         <p>
-          Je, soussigné, Directeur des Ressources Humaines, atteste que Monsieur / Madame 
-          <strong> {employee.full_name || '......................................................'}</strong>, 
-          IM. <strong>{employee.im || '.................'}</strong>, titulaire du corps des <strong>{employee.corps || '.........................'}</strong>, 
-          exerçant ses fonctions en qualité de <strong>{employee.fonction || employee.function || 'Agent'}</strong> au sein de la 
-          <strong> {employee.direction || '......................................................'}</strong>, a accompli son service de manière 
-          continue et sans interruption depuis sa date de prise de service en date du <strong>{formatDate(employee.date_entree || employee.dateEntree)}</strong> jusqu'à ce jour.
+          Je, soussigné(e), <strong>Directeur des Ressources Humaines</strong> du
+          Ministère de l'Environnement et du Développement Durable, atteste par la
+          présente que&nbsp;:
         </p>
 
-        <p style={{ marginTop: '30px' }}>
-          En foi de quoi, la présente attestation lui est délivrée pour servir à ce que de droit.
+        <p>
+          <strong>
+            {civilite}{' '}
+            {employee.full_name || '..................................................'}
+          </strong>,{' '}
+          IM n°&nbsp;<strong>{employee.im || '...................'}</strong>,
+          titulaire du corps des&nbsp;
+          <strong>
+            {employee.corps || '..................................................'}
+          </strong>,
+          grade&nbsp;<strong>{employee.grade || '...................'}</strong>,
+          affecté(e) à&nbsp;
+          <strong>
+            {employee.direction || '..................................................'}
+          </strong>{' '}
+          en qualité de&nbsp;
+          <strong>{employee.fonction || '...................'}</strong>,
+          a accompli son service de manière continue et sans interruption depuis sa
+          prise de service effective le&nbsp;
+          <strong>{formatDate(employee.date_entree)}</strong> jusqu'à ce jour.
         </p>
+
+        <p>
+          En foi de quoi, la présente attestation lui est délivrée pour servir et
+          valoir ce que de droit.
+        </p>
+
       </div>
 
-      <div className="document-footer" style={{ marginTop: '60px', float: 'right', textAlign: 'center', width: '250px' }}>
-        <p style={{ fontSize: '14px' }}>Fait à Nanisana, le {formatDate(new Date())}</p>
-        <p style={{ fontWeight: 'bold', marginTop: '10px', textDecoration: 'underline' }}>Le Directeur des Ressources Humaines</p>
+      {/* ── Zone de signature ─────────────────────────────── */}
+      <div className="doc-footer">
+        <div className="doc-signature-block">
+          <p className="signature-place-date">
+            Nanisana, le {formatDate(today)}
+          </p>
+          <p className="signature-title">
+            Le Directeur des Ressources Humaines
+          </p>
+          {/* Espace réservé — signature manuscrite + tampon officiel */}
+          <div className="signature-zone" />
+        </div>
       </div>
-      <div style={{ clear: 'both' }}></div>
+
     </div>
   );
 };

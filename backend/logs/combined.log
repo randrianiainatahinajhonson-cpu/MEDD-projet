@@ -281,3 +281,34 @@
 2026-06-20T17:42:25.152Z [INFO]: 📄 Document généré: 20 - ATTESTATION_NON_INTERRUPTION pour ANDRIANANTENAINARIVONY TSIRINIAINA SEBASTIEN EVA
 2026-06-22T12:33:34.540Z [INFO]: ✅ Database connection established successfully
 2026-06-22T12:33:37.290Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-22T14:17:08.607Z [INFO]: ✅ Database connection established successfully
+2026-06-22T14:17:09.940Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-22T14:55:04.289Z [INFO]: ✅ Database connection established successfully
+2026-06-22T14:55:05.579Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-22T16:38:21.446Z [INFO]: ✅ Database connection established successfully
+2026-06-22T16:38:22.128Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-1108_174`, CONSTRAINT `#sql-1108_174_ibfk_26` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-22T16:41:32.182Z [INFO]: ✅ Database connection established successfully
+2026-06-22T16:41:33.347Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-22T16:42:30.786Z [INFO]: 📄 Document généré: 21 - CERTIFICAT_ADMINISTRATIF pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-22T18:03:13.648Z [INFO]: 📄 Document généré: 22 - ATTESTATION_PRISE_SERVICE pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-22T19:01:08.166Z [INFO]: ✅ Database connection established successfully
+2026-06-22T19:01:09.798Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-22T19:01:38.586Z [INFO]: 📄 Document généré: 23 - CERTIFICAT_ADMINISTRATIF pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-22T19:02:26.443Z [INFO]: 📄 Document généré: 24 - ATTESTATION_NON_INTERRUPTION pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-22T19:03:18.399Z [INFO]: 📄 Document généré: 25 - ATTESTATION_PRISE_SERVICE pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-22T19:03:45.533Z [INFO]: 📄 Document généré: 26 - CERTIFICAT_CONGE pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-23T04:01:02.722Z [INFO]: ✅ Database connection established successfully
+2026-06-23T04:01:03.400Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-144c_16`, CONSTRAINT `#sql-144c_16_ibfk_10` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-23T04:01:32.112Z [INFO]: ✅ Database connection established successfully
+2026-06-23T04:01:33.330Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-23T05:04:48.730Z [INFO]: ✅ Database connection established successfully
+2026-06-23T05:04:49.799Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-23T05:16:10.713Z [INFO]: 📄 Document généré: 27 - CERTIFICAT_ADMINISTRATIF pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-23T07:49:48.811Z [INFO]: ✅ Database connection established successfully
+2026-06-23T07:49:49.855Z [ERROR]: ❌ Failed to start server: Cannot add or update a child row: a foreign key constraint fails (`medd_gestion`.`#sql-144c_8c`, CONSTRAINT `#sql-144c_8c_ibfk_10` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+2026-06-23T07:49:59.328Z [INFO]: ✅ Database connection established successfully
+2026-06-23T07:50:00.453Z [INFO]: 🚀 Server running on http://localhost:5000
+2026-06-23T07:50:28.533Z [INFO]: 📄 Document généré: 28 - CERTIFICAT_ADMINISTRATIF pour RAFETIHARISON ANDRIAMANANTSOA CHRISTIAN
+2026-06-23T07:50:42.875Z [INFO]: 📄 Document généré: 29 - ATTESTATION_NON_INTERRUPTION pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-23T07:51:24.965Z [INFO]: 📄 Document généré: 30 - ATTESTATION_PRISE_SERVICE pour ALAIN RIVOMANANTSOA ANDRIANARISON
+2026-06-23T07:51:59.985Z [INFO]: 📄 Document généré: 31 - CERTIFICAT_CONGE pour ALAIN RIVOMANANTSOA ANDRIANARISON
