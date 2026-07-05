@@ -1,6 +1,7 @@
 // src/controllers/historyController.js
 const { sequelize } = require('../models');
 const logger = require('../config/logger');
+const { sendSuccess, sendError } = require('../utils/apiResponse');
 
 /**
  * Récupérer l'historique des actions d'un utilisateur
@@ -21,14 +22,11 @@ const getUserHistory = async (req, res) => {
       }
     );
 
-    res.json({
-      success: true,
-      data: history,
+    return sendSuccess(res, history, {
       pagination: { limit: parseInt(limit), offset: parseInt(offset) }
     });
   } catch (error) {
-    logger.error('Get user history error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Get user history error:' });
   }
 };
 
@@ -56,10 +54,9 @@ const getLeaveHistory = async (req, res) => {
       }
     );
 
-    res.json({ success: true, data: history });
+    return sendSuccess(res, history);
   } catch (error) {
-    logger.error('Get leave history error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Get leave history error:' });
   }
 };
 
@@ -80,10 +77,9 @@ const getDocumentHistory = async (req, res) => {
       }
     );
 
-    res.json({ success: true, data: history });
+    return sendSuccess(res, history);
   } catch (error) {
-    logger.error('Get document history error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Get document history error:' });
   }
 };
 
@@ -109,10 +105,9 @@ const getRecentActions = async (req, res) => {
       }
     );
 
-    res.json({ success: true, data: actions });
+    return sendSuccess(res, actions);
   } catch (error) {
-    logger.error('Get recent actions error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Get recent actions error:' });
   }
 };
 

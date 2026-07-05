@@ -3,7 +3,13 @@ const { Certificate, Employee, User } = require('../models');
 const pdfService = require('../services/pdfService');
 const documentService = require('../services/documentService');
 const templateManager = require('../templates');
-const logger = require('../config/logger');
+const {
+  sendSuccess,
+  sendError,
+  sendNotFound,
+  getPagination,
+  buildPagination
+} = require('../utils/apiResponse');
 const path = require('path');
 const fs = require('fs');
 
@@ -15,7 +21,7 @@ const generateCertificate = async (req, res) => {
 
     const employee = await Employee.findByPk(employee_id);
     if (!employee) {
-      return res.status(404).json({ success: false, message: 'Employé non trouvé' });
+      return sendNotFound(res, 'Employé non trouvé');
     }
 
     // Générer HTML à partir du template
@@ -40,18 +46,14 @@ const generateCertificate = async (req, res) => {
       status: 'generated'
     });
 
-    res.status(201).json({
-      success: true,
-      data: {
-        id: certificate.id,
-        certificate_number: certificateNumber,
-        pdf_path: `/uploads/certificates/${path.basename(pdfPath)}`,
-        issue_date: certificate.issue_date
-      }
-    });
+    return sendSuccess(res, {
+      id: certificate.id,
+      certificate_number: certificateNumber,
+      pdf_path: `/uploads/certificates/${path.basename(pdfPath)}`,
+      issue_date: certificate.issue_date
+    }, { statusCode: 201 });
   } catch (error) {
-    logger.error('Generate certificate error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Generate certificate error:' });
   }
 };
 
@@ -60,24 +62,21 @@ const downloadCertificate = async (req, res) => {
   try {
     const certificate = await Certificate.findByPk(req.params.id);
     if (!certificate || !certificate.pdf_path) {
-      return res.status(404).json({ success: false, message: 'Certificat non trouvé' });
+      return sendNotFound(res, 'Certificat non trouvé');
     }
 
     await certificate.update({ download_count: certificate.download_count + 1, status: 'downloaded' });
 
     res.download(certificate.pdf_path);
   } catch (error) {
-    logger.error('Download error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Download error:' });
   }
 };
 
 // Liste des certificats
 const getCertificates = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 20;
-    const offset = (page - 1) * limit;
+    const { page, limit, offset } = getPagination(req.query, { defaultLimit: 20 });
 
     const { count, rows } = await Certificate.findAndCountAll({
       include: [{ model: Employee, as: 'employee', attributes: ['id', 'im', 'full_name', 'fonction', 'direction'] }],
@@ -86,13 +85,9 @@ const getCertificates = async (req, res) => {
       order: [['created_at', 'DESC']]
     });
 
-    res.json({
-      success: true,
-      data: rows,
-      pagination: { total: count, page, totalPages: Math.ceil(count / limit), limit }
-    });
+    return sendSuccess(res, rows, { pagination: buildPagination(count, page, limit) });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error);
   }
 };
 
@@ -101,12 +96,12 @@ const deleteCertificate = async (req, res) => {
   try {
     const certificate = await Certificate.findByPk(req.params.id);
     if (!certificate) {
-      return res.status(404).json({ success: false, message: 'Certificat non trouvé' });
+      return sendNotFound(res, 'Certificat non trouvé');
     }
     await certificate.destroy();
-    res.json({ success: true, message: 'Certificat supprimé' });
+    return sendSuccess(res, undefined, { message: 'Certificat supprimé' });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error);
   }
 };
 

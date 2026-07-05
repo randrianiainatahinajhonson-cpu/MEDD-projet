@@ -2,6 +2,13 @@
 const { Document, Employee, User } = require('../models');
 const { Op } = require('sequelize');
 const logger = require('../config/logger');
+const {
+  sendSuccess,
+  sendError,
+  sendNotFound,
+  getPagination,
+  buildPagination
+} = require('../utils/apiResponse');
 
 const generateDocument = async (req, res) => {
   try {
@@ -10,10 +17,7 @@ const generateDocument = async (req, res) => {
 
     const employee = await Employee.findByPk(employee_id);
     if (!employee) {
-      return res.status(404).json({
-        success: false,
-        message: 'Employé non trouvé'
-      });
+      return sendNotFound(res, 'Employé non trouvé');
     }
 
     const referenceNumber = `DOC-${Date.now()}-${employee.im || 'EMP'}`;
@@ -41,40 +45,33 @@ const generateDocument = async (req, res) => {
 
     logger.info(`📄 Document généré: ${document.id} - ${type} pour ${employee.full_name}`);
 
-    res.status(201).json({
-      success: true,
-      message: 'Document généré avec succès',
-      data: {
-        id: document.id,
-        type: document.document_type,
-        title: document.title,
-        reference_number: document.reference_number,
-        issue_date: document.issue_date,
-        status: document.status,
-        employee: {
-          id: employee.id,
-          im: employee.im,
-          full_name: employee.full_name,
-          fonction: employee.fonction,
-          direction: employee.direction
-        }
+    return sendSuccess(res, {
+      id: document.id,
+      type: document.document_type,
+      title: document.title,
+      reference_number: document.reference_number,
+      issue_date: document.issue_date,
+      status: document.status,
+      employee: {
+        id: employee.id,
+        im: employee.im,
+        full_name: employee.full_name,
+        fonction: employee.fonction,
+        direction: employee.direction
       }
-    });
+    }, { statusCode: 201, message: 'Document généré avec succès' });
   } catch (error) {
-    logger.error('❌ Generate document error:', error);
-    res.status(500).json({
-      success: false,
+    return sendError(res, error, {
+      logLabel: '❌ Generate document error:',
       message: 'Erreur lors de la génération du document',
-      error: error.message
+      extra: { error: error.message }
     });
   }
 };
 
 const getDocuments = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const offset = (page - 1) * limit;
+    const { page, limit, offset } = getPagination(req.query, { defaultLimit: 10 });
     const { type, search, status } = req.query;
 
     const where = {};
@@ -107,22 +104,12 @@ const getDocuments = async (req, res) => {
       order: [['created_at', 'DESC']]
     });
 
-    res.json({
-      success: true,
-      data: rows,
-      pagination: {
-        total: count,
-        page,
-        totalPages: Math.ceil(count / limit),
-        limit
-      }
-    });
+    return sendSuccess(res, rows, { pagination: buildPagination(count, page, limit) });
   } catch (error) {
-    logger.error('❌ Get documents error:', error);
-    res.status(500).json({
-      success: false,
+    return sendError(res, error, {
+      logLabel: '❌ Get documents error:',
       message: 'Erreur lors de la récupération des documents',
-      error: error.message
+      extra: { error: error.message }
     });
   }
 };
@@ -159,26 +146,18 @@ const getDocumentById = async (req, res) => {
 
     if (!document) {
       console.error(`❌ Document non trouvé: ${id}`);
-      return res.status(404).json({
-        success: false,
-        message: 'Document non trouvé'
-      });
+      return sendNotFound(res, 'Document non trouvé');
     }
 
     console.log(`✅ Document trouvé: ${document.id} - ${document.document_type}`);
-    
-    // ✅ S'assurer que la réponse est bien formatée
-    res.json({
-      success: true,
-      data: document
-    });
+
+    return sendSuccess(res, document);
   } catch (error) {
     console.error('❌ Erreur getDocumentById:', error);
-    logger.error('❌ Get document by id error:', error);
-    res.status(500).json({
-      success: false,
+    return sendError(res, error, {
+      logLabel: '❌ Get document by id error:',
       message: 'Erreur lors de la récupération du document',
-      error: error.message
+      extra: { error: error.message }
     });
   }
 };
@@ -188,24 +167,17 @@ const deleteDocument = async (req, res) => {
     const document = await Document.findByPk(req.params.id);
 
     if (!document) {
-      return res.status(404).json({
-        success: false,
-        message: 'Document non trouvé'
-      });
+      return sendNotFound(res, 'Document non trouvé');
     }
 
     await document.destroy();
 
-    res.json({
-      success: true,
-      message: 'Document supprimé avec succès'
-    });
+    return sendSuccess(res, undefined, { message: 'Document supprimé avec succès' });
   } catch (error) {
-    logger.error('❌ Delete document error:', error);
-    res.status(500).json({
-      success: false,
+    return sendError(res, error, {
+      logLabel: '❌ Delete document error:',
       message: 'Erreur lors de la suppression du document',
-      error: error.message
+      extra: { error: error.message }
     });
   }
 };

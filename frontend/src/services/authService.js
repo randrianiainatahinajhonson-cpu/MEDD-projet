@@ -1,50 +1,34 @@
 // src/services/authService.js
 import axios from 'axios';
 import config from '../config/api';
+import { handleRequest, getAuthToken, authHeaders } from './apiHelper';
 
 // ✅ URL de base depuis la configuration
 const API_URL = config.apiUrl;
 
 const authService = {
-  login: async (email, password) => {
-    try {
+  login: async (email, password) =>
+    handleRequest('login', async () => {
       const response = await axios.post(`${API_URL}/auth/login`, { email, password });
       return response.data;
-    } catch (error) {
-      console.error('❌ Erreur login:', error.response?.data || error.message);
-      throw error;
-    }
-  },
+    }),
 
-  register: async (userData) => {
-    try {
+  register: async (userData) =>
+    handleRequest('register', async () => {
       const response = await axios.post(`${API_URL}/auth/register`, userData);
       return response.data;
-    } catch (error) {
-      console.error('❌ Erreur register:', error.response?.data || error.message);
-      throw error;
-    }
-  },
+    }),
 
-  getMe: async () => {
-    try {
-      const token = localStorage.getItem('token') || localStorage.getItem('medd_token');
-      if (!token) {
+  getMe: async () =>
+    handleRequest('getMe', async () => {
+      if (!getAuthToken()) {
         throw new Error('Pas de token');
       }
-      
       const response = await axios.get(`${API_URL}/auth/me`, {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+        headers: authHeaders()
       });
-      
       return response.data.data;
-    } catch (error) {
-      console.error('❌ Erreur getMe:', error.response?.data || error.message);
-      throw error;
-    }
-  },
+    }),
 
   logout: () => {
     localStorage.removeItem('token');
@@ -55,8 +39,7 @@ const authService = {
   },
 
   isAuthenticated: () => {
-    const token = localStorage.getItem('token') || localStorage.getItem('medd_token');
-    return !!token;
+    return !!getAuthToken();
   }
 };
 
