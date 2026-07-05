@@ -1,22 +1,34 @@
 import api from './api';
 
 const approvalService = {
-  // Étape 1 : Validation par la Direction des Ressources Humaines (Rôles autorisés : 'admin', 'rh')
   approveByRH: async (leaveId) => {
-    const response = await api.put(`/approvals/${leaveId}/approve-rh`);
-    return response.data;
+    try {
+      const response = await api.put(`/approvals/${leaveId}/approve-rh`);
+      return response.data;
+    } catch (error) {
+      console.error('Erreur approveByRH:', error.response?.data || error.message);
+      throw error;
+    }
   },
 
-  // Étape 2 : Validation Finale par le Directeur (Rôles autorisés : 'admin', 'directeur')
   validateByDirector: async (leaveId) => {
-    const response = await api.put(`/approvals/${leaveId}/validate`);
-    return response.data;
+    try {
+      const response = await api.put(`/approvals/${leaveId}/validate`);
+      return response.data;
+    } catch (error) {
+      console.error('Erreur validateByDirector:', error.response?.data || error.message);
+      throw error;
+    }
   },
 
-  // Action transverse : Rejet de la demande avec motif (Rôles : 'admin', 'rh', 'directeur')
   rejectLeaveRequest: async (leaveId, comment) => {
-    const response = await api.put(`/approvals/${leaveId}/reject`, { comment });
-    return response.data;
+    try {
+      const response = await api.put(`/approvals/${leaveId}/reject`, { comment });
+      return response.data;
+    } catch (error) {
+      console.error('Erreur rejectLeaveRequest:', error.response?.data || error.message);
+      throw error;
+    }
   }
 };
 

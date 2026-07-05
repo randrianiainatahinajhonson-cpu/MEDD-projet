@@ -61,16 +61,22 @@ const createEmployee = async (req, res) => {
     });
 
     // Créer solde de congé
+    let leaveBalanceWarning = null;
     try {
       await LeaveBalance.create({
         employee_id: employee.id,
         year: new Date().getFullYear()
       });
     } catch (leaveErr) {
-      logger.warn(`LeaveBalance non créé: ${leaveErr.message}`);
+      leaveBalanceWarning = `Solde de congé non créé: ${leaveErr.message}`;
+      logger.error(`LeaveBalance creation failed for employee ${employee.id}: ${leaveErr.message}`, leaveErr);
     }
 
-    res.status(201).json({ success: true, data: employee });
+    const response = { success: true, data: employee };
+    if (leaveBalanceWarning) {
+      response.warning = leaveBalanceWarning;
+    }
+    res.status(201).json(response);
   } catch (error) {
     logger.error('Create employee error:', error);
     const message = formatSequelizeError(error);

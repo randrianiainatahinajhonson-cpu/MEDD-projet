@@ -92,6 +92,7 @@ const getCertificates = async (req, res) => {
       pagination: { total: count, page, totalPages: Math.ceil(count / limit), limit }
     });
   } catch (error) {
+    logger.error('Get certificates error:', error);
     res.status(500).json({ success: false, message: error.message });
   }
 };
@@ -106,6 +107,7 @@ const deleteCertificate = async (req, res) => {
     await certificate.destroy();
     res.json({ success: true, message: 'Certificat supprimé' });
   } catch (error) {
+    logger.error('Delete certificate error:', error);
     res.status(500).json({ success: false, message: error.message });
   }
 };

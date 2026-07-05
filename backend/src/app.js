@@ -2,6 +2,8 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const multer = require('multer');
+const { errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
 
@@ -10,6 +12,13 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// ============================================
+// ROUTE DE TEST
+// ============================================
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', message: 'API MEDD fonctionne' });
+});
 
 // ============================================
 // ROUTES
@@ -31,35 +40,15 @@ app.use('/api/leaves', leaveRoutes);
 const documentRoutes = require('./routes/documentRoutes');
 app.use('/api/documents', documentRoutes);
 
-// ✅ EMPLOYEE ROUTES (AJOUTER ICI)
+// Employee routes
 const employeeRoutes = require('./routes/employeeRoutes');
 app.use('/api/employees', employeeRoutes);
-
-
-const multer = require('multer');
-
-app.use((err, req, res, next) => {
-  console.error('❌ Erreur:', err.stack);
-
-  if (err instanceof multer.MulterError || /non supporté|trop volumineux/i.test(err.message || '')) {
-    return res.status(400).json({ success: false, message: err.message });
-  }
-
-  res.status(500).json({ success: false, message: 'Erreur interne du serveur' });
-});
-
-// ============================================
-// ROUTE DE TEST
-// ============================================
-app.get('/health', (req, res) => {
-  res.json({ status: 'OK', message: 'API MEDD fonctionne' });
-});
 
 // ============================================
 // GESTION DES ERREURS
 // ============================================
 
-// Route 404
+// Route 404 (must come after all valid routes)
 app.use((req, res) => {
   res.status(404).json({ 
     success: false, 
@@ -67,13 +56,18 @@ app.use((req, res) => {
   });
 });
 
-// Gestionnaire d'erreurs
+// Multer-specific error handler, then fall through to generic handler
 app.use((err, req, res, next) => {
-  console.error('❌ Erreur:', err.stack);
-  res.status(500).json({ 
-    success: false, 
-    message: 'Erreur interne du serveur' 
-  });
+  if (err instanceof multer.MulterError) {
+    return res.status(400).json({ success: false, message: err.message });
+  }
+  if (/non supporté|trop volumineux/i.test(err.message || '')) {
+    return res.status(400).json({ success: false, message: err.message });
+  }
+  next(err);
 });
+
+// Generic error handler
+app.use(errorHandler);
 
 module.exports = app;
