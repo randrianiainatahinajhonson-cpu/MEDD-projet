@@ -51,11 +51,12 @@ const startServer = async () => {
     console.error('❌ Erreur:', error.message);
     logger.error('❌ Failed to start server:', error);
     
-    // ✅ Réactiver les contraintes en cas d'erreur
+    // Réactiver les contraintes en cas d'erreur
     try {
       await sequelize.query('SET FOREIGN_KEY_CHECKS = 1');
-    } catch (e) {
-      // Ignorer
+    } catch (fkError) {
+      logger.error('Failed to re-enable foreign key checks:', fkError);
+      console.error('❌ CRITICAL: Could not re-enable FOREIGN_KEY_CHECKS:', fkError.message);
     }
     
     process.exit(1);

@@ -138,6 +138,7 @@ const logAction = async (userId, action, tableName, recordId, oldValue = null, n
     );
   } catch (error) {
     logger.error('Log action error:', error);
+    throw new Error(`Audit log failed for action "${action}" on ${tableName}#${recordId}: ${error.message}`);
   }
 };
 

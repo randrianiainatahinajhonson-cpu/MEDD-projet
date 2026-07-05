@@ -20,6 +20,7 @@ class PdfService {
       logger.info('✅ PDF directories initialized');
     } catch (error) {
       logger.error('Error creating PDF directories:', error);
+      throw new Error(`Failed to initialize PDF directories: ${error.message}`);
     }
   }
 
@@ -113,23 +114,34 @@ class PdfService {
    * Nettoie les fichiers temporaires
    */
   async cleanupTempFiles() {
+    const failures = [];
     try {
       const files = await fs.readdir(this.tempDir);
       const now = Date.now();
       
       for (const file of files) {
-        const filePath = path.join(this.tempDir, file);
-        const stats = await fs.stat(filePath);
-        const age = now - stats.mtime.getTime();
-        
-        if (age > pdfConfig.cleanup.tempFilesMaxAge) {
-          await fs.unlink(filePath);
-          logger.debug(`Deleted temp file: ${file}`);
+        try {
+          const filePath = path.join(this.tempDir, file);
+          const stats = await fs.stat(filePath);
+          const age = now - stats.mtime.getTime();
+          
+          if (age > pdfConfig.cleanup.tempFilesMaxAge) {
+            await fs.unlink(filePath);
+            logger.debug(`Deleted temp file: ${file}`);
+          }
+        } catch (fileError) {
+          failures.push({ file, error: fileError.message });
+          logger.warn(`Failed to clean up temp file ${file}: ${fileError.message}`);
         }
       }
     } catch (error) {
-      logger.error('Cleanup error:', error);
+      logger.error('Cleanup error: failed to read temp directory:', error);
+      throw new Error(`Temp file cleanup failed: ${error.message}`);
     }
+    if (failures.length > 0) {
+      logger.warn(`Cleanup completed with ${failures.length} failure(s)`, failures);
+    }
+    return { cleaned: true, failures };
   }
 
   /**

@@ -23,7 +23,7 @@ class HistoryService {
       return true;
     } catch (error) {
       logger.error('History log error:', error);
-      return false;
+      throw new Error(`Failed to log action "${action}" on ${entityType}#${entityId}: ${error.message}`);
     }
   }
 
@@ -33,7 +33,7 @@ class HistoryService {
       return [];
     } catch (error) {
       logger.error('Get history error:', error);
-      return [];
+      throw new Error(`Failed to retrieve history for user ${userId}: ${error.message}`);
     }
   }
 
@@ -43,7 +43,7 @@ class HistoryService {
       return [];
     } catch (error) {
       logger.error('Get recent actions error:', error);
-      return [];
+      throw new Error(`Failed to retrieve recent actions: ${error.message}`);
     }
   }
 }

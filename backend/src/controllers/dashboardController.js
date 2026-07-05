@@ -4,13 +4,14 @@ const { Op } = require('sequelize');
 const logger = require('../config/logger');
 
 // Fonction utilitaire pour les requêtes sécurisées
+// Tracks failures so callers can report partial-data responses
 const safeQuery = async (fn, defaultValue = 0) => {
   try {
     const result = await fn();
-    return result || defaultValue;
+    return { value: result || defaultValue, error: null };
   } catch (error) {
-    logger.warn(`⚠️ Requête échouée: ${error.message}`);
-    return defaultValue;
+    logger.error(`Dashboard query failed: ${error.message}`, error);
+    return { value: defaultValue, error: error.message };
   }
 };
 
@@ -24,14 +25,19 @@ const getStats = async (req, res) => {
       safeQuery(() => Certificate.count())
     ]);
 
+    const results = [totalEmployees, pendingLeaves, approvedLeaves, totalCertificates];
+    const errors = results.filter(r => r.error).map(r => r.error);
+
     res.json({
-      success: true,
+      success: errors.length === 0,
+      partial: errors.length > 0 && errors.length < results.length,
       data: {
-        totalEmployees,
-        pendingLeaves,
-        approvedLeaves,
-        totalCertificates
-      }
+        totalEmployees: totalEmployees.value,
+        pendingLeaves: pendingLeaves.value,
+        approvedLeaves: approvedLeaves.value,
+        totalCertificates: totalCertificates.value
+      },
+      ...(errors.length > 0 && { warnings: errors })
     });
   } catch (error) {
     logger.error('❌ Dashboard stats error:', error);
@@ -52,7 +58,6 @@ const getRecentActivities = async (req, res) => {
   try {
     const [recentLeaves, recentCertificates] = await Promise.all([
       safeQuery(async () => {
-        if (!LeaveRequest || !Employee) return [];
         return await LeaveRequest.findAll({
           include: [{ 
             model: Employee, 
@@ -64,7 +69,6 @@ const getRecentActivities = async (req, res) => {
         });
       }, []),
       safeQuery(async () => {
-        if (!Certificate || !Employee) return [];
         return await Certificate.findAll({
           include: [{ 
             model: Employee, 
@@ -77,12 +81,17 @@ const getRecentActivities = async (req, res) => {
       }, [])
     ]);
 
+    const results = [recentLeaves, recentCertificates];
+    const errors = results.filter(r => r.error).map(r => r.error);
+
     res.json({
-      success: true,
+      success: errors.length === 0,
+      partial: errors.length > 0 && errors.length < results.length,
       data: {
-        recentLeaves: recentLeaves || [],
-        recentCertificates: recentCertificates || []
-      }
+        recentLeaves: recentLeaves.value || [],
+        recentCertificates: recentCertificates.value || []
+      },
+      ...(errors.length > 0 && { warnings: errors })
     });
   } catch (error) {
     logger.error('❌ Recent activities error:', error);
