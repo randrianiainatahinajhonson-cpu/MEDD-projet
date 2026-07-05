@@ -1,37 +1,24 @@
 // src/services/dashboardService.js
 import axios from 'axios';
 import config from '../config/api';
+import { handleRequest, authHeaders } from './apiHelper';
 
 const API_URL = config.apiUrl;
 
-export const getStats = async () => {
-  try {
-    const token = localStorage.getItem('token') || localStorage.getItem('medd_token');
+export const getStats = async () =>
+  handleRequest('dashboard/stats', async () => {
     const response = await axios.get(`${API_URL}/dashboard/stats`, {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
+      headers: authHeaders()
     });
     return response.data.data;
-  } catch (error) {
-    console.error('❌ Erreur dashboard/stats:', error.response?.data || error.message);
-    throw error;
-  }
-};
+  });
 
-export const getActivities = async () => {
-  try {
-    const token = localStorage.getItem('token') || localStorage.getItem('medd_token');
+export const getActivities = async () =>
+  handleRequest('dashboard/activities', async () => {
     const response = await axios.get(`${API_URL}/dashboard/activities`, {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
+      headers: authHeaders()
     });
     return response.data.data;
-  } catch (error) {
-    console.error('❌ Erreur dashboard/activities:', error.response?.data || error.message);
-    throw error;
-  }
-};
+  });
 
 export default { getStats, getActivities };

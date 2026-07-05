@@ -3,31 +3,28 @@ const { Employee, User, LeaveBalance, sequelize } = require('../models');
 const employeeService = require('../services/employeeService');
 const excelService = require('../services/excelService');
 const logger = require('../config/logger');
-
-const formatSequelizeError = (error) => {
-  if (error.name === 'SequelizeUniqueConstraintError') {
-    const field = error.errors?.[0]?.path || 'champ';
-    return `La valeur existe déjà pour le champ "${field}".`;
-  }
-  if (error.name === 'SequelizeValidationError') {
-    return error.errors.map(e => e.message).join(', ');
-  }
-  return error.message || 'Erreur inconnue';
-};
+const {
+  sendSuccess,
+  sendError,
+  sendNotFound,
+  getPagination,
+  buildPagination,
+  formatSequelizeError
+} = require('../utils/apiResponse');
 
 // CREATE
 const createEmployee = async (req, res) => {
   try {
-    const { 
-      im, 
-      full_name, 
-      gender, // ✅ Ajouté
-      corps, 
-      categorie, 
-      grade, 
-      fonction, 
-      direction, 
-      indice, 
+    const {
+      im,
+      full_name,
+      gender,
+      corps,
+      categorie,
+      grade,
+      fonction,
+      direction,
+      indice,
       date_entree,
       email,
       phone,
@@ -47,7 +44,7 @@ const createEmployee = async (req, res) => {
     const employee = await Employee.create({
       im: im.trim(),
       full_name: full_name.trim(),
-      gender: gender || null, // ✅ Ajouté
+      gender: gender || null,
       corps: corps || null,
       categorie: categorie || null,
       grade: grade || null,
@@ -70,38 +67,25 @@ const createEmployee = async (req, res) => {
       logger.warn(`LeaveBalance non créé: ${leaveErr.message}`);
     }
 
-    res.status(201).json({ success: true, data: employee });
+    return sendSuccess(res, employee, { statusCode: 201 });
   } catch (error) {
-    logger.error('Create employee error:', error);
     const message = formatSequelizeError(error);
-    const status = error.name === 'SequelizeUniqueConstraintError' || error.name === 'SequelizeValidationError' ? 400 : 500;
-    res.status(status).json({ success: false, message });
+    const statusCode = error.name === 'SequelizeUniqueConstraintError' || error.name === 'SequelizeValidationError' ? 400 : 500;
+    return sendError(res, error, { logLabel: 'Create employee error:', message, statusCode });
   }
 };
 
 // GET ALL with pagination
 const getEmployees = async (req, res) => {
   try {
-    const page = Math.max(1, parseInt(req.query.page) || 1);
-    const limit = Math.min(100, parseInt(req.query.limit) || 10);
-    const offset = (page - 1) * limit;
+    const { page, limit, offset } = getPagination(req.query, { defaultLimit: 10, maxLimit: 100 });
     const search = (req.query.search || '').trim();
 
     const { count, rows } = await employeeService.findAll({ page, limit, offset, search });
 
-    res.json({
-      success: true,
-      data: rows,
-      pagination: {
-        total: count,
-        page,
-        totalPages: Math.ceil(count / limit),
-        limit
-      }
-    });
+    return sendSuccess(res, rows, { pagination: buildPagination(count, page, limit) });
   } catch (error) {
-    logger.error('Get employees error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Get employees error:' });
   }
 };
 
@@ -109,12 +93,12 @@ const getEmployees = async (req, res) => {
 const getEmployeeById = async (req, res) => {
   try {
     const employee = await employeeService.findById(req.params.id);
-    res.json({ success: true, data: employee });
+    return sendSuccess(res, employee);
   } catch (error) {
     if (error.message === 'EMPLOYEE_NOT_FOUND') {
-      return res.status(404).json({ success: false, message: 'Employé non trouvé' });
+      return sendNotFound(res, 'Employé non trouvé');
     }
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error);
   }
 };
 
@@ -123,13 +107,12 @@ const searchEmployees = async (req, res) => {
   try {
     const query = (req.query.q || req.query.search || '').trim();
     if (!query || query.length < 2) {
-      return res.json({ success: true, data: [] });
+      return sendSuccess(res, []);
     }
     const employees = await employeeService.search(query);
-    res.json({ success: true, data: employees });
+    return sendSuccess(res, employees);
   } catch (error) {
-    logger.error('Search employees error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Search employees error:' });
   }
 };
 
@@ -137,14 +120,14 @@ const searchEmployees = async (req, res) => {
 const updateEmployee = async (req, res) => {
   try {
     const employee = await employeeService.update(req.params.id, req.body);
-    res.json({ success: true, data: employee });
+    return sendSuccess(res, employee);
   } catch (error) {
     if (error.message === 'EMPLOYEE_NOT_FOUND') {
-      return res.status(404).json({ success: false, message: 'Employé non trouvé' });
+      return sendNotFound(res, 'Employé non trouvé');
     }
     const message = formatSequelizeError(error);
-    const status = error.name === 'SequelizeUniqueConstraintError' ? 400 : 500;
-    res.status(status).json({ success: false, message });
+    const statusCode = error.name === 'SequelizeUniqueConstraintError' ? 400 : 500;
+    return sendError(res, error, { message, statusCode });
   }
 };
 
@@ -152,12 +135,12 @@ const updateEmployee = async (req, res) => {
 const deleteEmployee = async (req, res) => {
   try {
     await employeeService.delete(req.params.id);
-    res.json({ success: true, message: 'Employé supprimé' });
+    return sendSuccess(res, undefined, { message: 'Employé supprimé' });
   } catch (error) {
     if (error.message === 'EMPLOYEE_NOT_FOUND') {
-      return res.status(404).json({ success: false, message: 'Employé non trouvé' });
+      return sendNotFound(res, 'Employé non trouvé');
     }
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error);
   }
 };
 
@@ -168,14 +151,12 @@ const importEmployees = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Aucun fichier fourni' });
     }
     const result = await excelService.importEmployees(req.file.path);
-    res.json({
-      success: true,
+    return sendSuccess(res, undefined, {
       message: `${result.created} employés créés, ${result.updated} mis à jour, ${result.errors.length} erreurs`,
-      details: result
+      extra: { details: result }
     });
   } catch (error) {
-    logger.error('Import error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Import error:' });
   }
 };
 
@@ -188,8 +169,7 @@ const exportEmployees = async (req, res) => {
     res.setHeader('Content-Disposition', 'attachment; filename=employes.xlsx');
     res.send(buffer);
   } catch (error) {
-    logger.error('Export error:', error);
-    res.status(500).json({ success: false, message: error.message });
+    return sendError(res, error, { logLabel: 'Export error:' });
   }
 };
 

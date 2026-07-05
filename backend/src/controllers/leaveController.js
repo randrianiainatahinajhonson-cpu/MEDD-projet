@@ -1,7 +1,13 @@
 // backend/src/controllers/leaveController.js
-const { LeaveRequest, Employee, User } = require('../models'); // ✅ Ajouter User
-const { Op } = require('sequelize'); // ✅ Ajouter Op
-const logger = require('../config/logger');
+const { LeaveRequest, Employee, User } = require('../models');
+const { Op } = require('sequelize');
+const {
+  sendSuccess,
+  sendError,
+  sendNotFound,
+  getPagination,
+  buildPagination
+} = require('../utils/apiResponse');
 
 // ✅ Fonction utilitaire pour calculer les jours
 const calculateDays = (start_date, end_date) => {
@@ -11,12 +17,24 @@ const calculateDays = (start_date, end_date) => {
   return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
 };
 
+// Associations chargées pour une demande de congé
+const leaveIncludes = [
+  {
+    model: Employee,
+    as: 'employee',
+    attributes: ['id', 'im', 'full_name', 'fonction', 'direction']
+  },
+  {
+    model: User,
+    as: 'requester',
+    attributes: ['id', 'email']
+  }
+];
+
 // ✅ Récupérer toutes les demandes de congé
 const getLeaveRequests = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const offset = (page - 1) * limit;
+    const { page, limit, offset } = getPagination(req.query, { defaultLimit: 10 });
     const status = req.query.status;
 
     const where = {};
@@ -25,34 +43,18 @@ const getLeaveRequests = async (req, res) => {
 
     const { count, rows } = await LeaveRequest.findAndCountAll({
       where,
-      include: [
-        { 
-          model: Employee, 
-          as: 'employee', 
-          attributes: ['id', 'im', 'full_name', 'fonction', 'direction'] 
-        },
-        {
-          model: User,
-          as: 'requester',
-          attributes: ['id', 'email']
-        }
-      ],
+      include: leaveIncludes,
       limit,
       offset,
       order: [['created_at', 'DESC']]
     });
 
-    res.json({
-      success: true,
-      data: rows,
-      pagination: { total: count, page, totalPages: Math.ceil(count / limit), limit }
-    });
+    return sendSuccess(res, rows, { pagination: buildPagination(count, page, limit) });
   } catch (error) {
-    logger.error('❌ Get leave requests error:', error);
-    res.status(500).json({ 
-      success: false, 
+    return sendError(res, error, {
+      logLabel: '❌ Get leave requests error:',
       message: 'Erreur lors de la récupération des congés',
-      error: error.message 
+      extra: { error: error.message }
     });
   }
 };
@@ -61,37 +63,16 @@ const getLeaveRequests = async (req, res) => {
 const getLeaveRequestById = async (req, res) => {
   try {
     const leaveRequest = await LeaveRequest.findByPk(req.params.id, {
-      include: [
-        { 
-          model: Employee, 
-          as: 'employee',
-          attributes: ['id', 'im', 'full_name', 'fonction', 'direction']
-        },
-        {
-          model: User,
-          as: 'requester',
-          attributes: ['id', 'email']
-        }
-      ]
+      include: leaveIncludes
     });
-    
+
     if (!leaveRequest) {
-      return res.status(404).json({ 
-        success: false, 
-        message: 'Demande de congé non trouvée' 
-      });
+      return sendNotFound(res, 'Demande de congé non trouvée');
     }
-    
-    res.json({ 
-      success: true, 
-      data: leaveRequest 
-    });
+
+    return sendSuccess(res, leaveRequest);
   } catch (error) {
-    logger.error('❌ Get leave request by id error:', error);
-    res.status(500).json({ 
-      success: false, 
-      message: error.message 
-    });
+    return sendError(res, error, { logLabel: '❌ Get leave request by id error:' });
   }
 };
 
@@ -107,10 +88,7 @@ const createLeaveRequest = async (req, res) => {
     // Vérifier que l'employé existe
     const employee = await Employee.findByPk(employee_id);
     if (!employee) {
-      return res.status(404).json({
-        success: false,
-        message: 'Employé non trouvé'
-      });
+      return sendNotFound(res, 'Employé non trouvé');
     }
 
     // Vérifier les chevauchements
@@ -154,17 +132,15 @@ const createLeaveRequest = async (req, res) => {
       requested_by
     });
 
-    res.status(201).json({ 
-      success: true, 
-      data: leaveRequest,
+    return sendSuccess(res, leaveRequest, {
+      statusCode: 201,
       message: 'Demande de congé créée avec succès'
     });
   } catch (error) {
-    logger.error('❌ Create leave request error:', error);
-    res.status(500).json({ 
-      success: false, 
+    return sendError(res, error, {
+      logLabel: '❌ Create leave request error:',
       message: 'Erreur lors de la création de la demande de congé',
-      error: error.message 
+      extra: { error: error.message }
     });
   }
 };
@@ -177,30 +153,27 @@ const updateLeaveRequest = async (req, res) => {
 
     const leaveRequest = await LeaveRequest.findByPk(id);
     if (!leaveRequest) {
-      return res.status(404).json({
-        success: false,
-        message: 'Demande de congé non trouvée'
-      });
+      return sendNotFound(res, 'Demande de congé non trouvée');
     }
 
     // Mise à jour du statut
     if (status) {
       leaveRequest.status = status;
-      
+
       if (status === 'approved_by_rh') {
         leaveRequest.rh_approval_date = new Date();
         leaveRequest.approved_by_rh = req.user.id;
       }
-      
+
       if (status === 'approved_by_director') {
         leaveRequest.director_approval_date = new Date();
         leaveRequest.approved_by_director = req.user.id;
       }
-      
+
       if (status === 'rejected' && rejection_reason) {
         leaveRequest.rejection_reason = rejection_reason;
       }
-      
+
       if (status === 'validated') {
         // Validation finale
       }
@@ -208,17 +181,12 @@ const updateLeaveRequest = async (req, res) => {
 
     await leaveRequest.save();
 
-    res.json({
-      success: true,
-      data: leaveRequest,
-      message: 'Demande de congé mise à jour avec succès'
-    });
+    return sendSuccess(res, leaveRequest, { message: 'Demande de congé mise à jour avec succès' });
   } catch (error) {
-    logger.error('❌ Update leave request error:', error);
-    res.status(500).json({
-      success: false,
+    return sendError(res, error, {
+      logLabel: '❌ Update leave request error:',
       message: 'Erreur lors de la mise à jour',
-      error: error.message
+      extra: { error: error.message }
     });
   }
 };
@@ -230,10 +198,7 @@ const deleteLeaveRequest = async (req, res) => {
 
     const leaveRequest = await LeaveRequest.findByPk(id);
     if (!leaveRequest) {
-      return res.status(404).json({
-        success: false,
-        message: 'Demande de congé non trouvée'
-      });
+      return sendNotFound(res, 'Demande de congé non trouvée');
     }
 
     // Ne permettre la suppression que si en attente
@@ -246,16 +211,12 @@ const deleteLeaveRequest = async (req, res) => {
 
     await leaveRequest.destroy();
 
-    res.json({
-      success: true,
-      message: 'Demande de congé supprimée avec succès'
-    });
+    return sendSuccess(res, undefined, { message: 'Demande de congé supprimée avec succès' });
   } catch (error) {
-    logger.error('❌ Delete leave request error:', error);
-    res.status(500).json({
-      success: false,
+    return sendError(res, error, {
+      logLabel: '❌ Delete leave request error:',
       message: 'Erreur lors de la suppression',
-      error: error.message
+      extra: { error: error.message }
     });
   }
 };
@@ -270,29 +231,25 @@ const getLeaveStats = async (req, res) => {
       LeaveRequest.count({ where: { status: 'rejected' } })
     ]);
 
-    res.json({
-      success: true,
-      data: {
-        total,
-        pending,
-        approved,
-        rejected,
-        byStatus: {
-          pending: await LeaveRequest.count({ where: { status: 'pending' } }),
-          approved_by_rh: await LeaveRequest.count({ where: { status: 'approved_by_rh' } }),
-          approved_by_director: await LeaveRequest.count({ where: { status: 'approved_by_director' } }),
-          validated: approved,
-          rejected: rejected,
-          cancelled: await LeaveRequest.count({ where: { status: 'cancelled' } })
-        }
+    return sendSuccess(res, {
+      total,
+      pending,
+      approved,
+      rejected,
+      byStatus: {
+        pending: await LeaveRequest.count({ where: { status: 'pending' } }),
+        approved_by_rh: await LeaveRequest.count({ where: { status: 'approved_by_rh' } }),
+        approved_by_director: await LeaveRequest.count({ where: { status: 'approved_by_director' } }),
+        validated: approved,
+        rejected: rejected,
+        cancelled: await LeaveRequest.count({ where: { status: 'cancelled' } })
       }
     });
   } catch (error) {
-    logger.error('❌ Get leave stats error:', error);
-    res.status(500).json({
-      success: false,
+    return sendError(res, error, {
+      logLabel: '❌ Get leave stats error:',
       message: 'Erreur lors de la récupération des statistiques',
-      error: error.message
+      extra: { error: error.message }
     });
   }
 };
